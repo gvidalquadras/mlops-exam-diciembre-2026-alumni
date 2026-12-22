@@ -4,6 +4,8 @@ FROM python:3.11-slim
 # Establecer el directorio de trabajo en el contenedor
 WORKDIR /app
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel
 # Copiar el archivo de requisitos e instalar las dependencias
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
