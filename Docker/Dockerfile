@@ -7,7 +7,7 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 # Copiar el archivo de requisitos e instalar las dependencias
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt \
     && pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" wheel
 
 # Copiar los scripts de la aplicación y el modelo
